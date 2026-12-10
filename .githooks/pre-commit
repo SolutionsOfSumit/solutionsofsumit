@@ -1,0 +1,4 @@
+#!/bin/sh
+# Automatically sync ./projects/<folder>/*.md and ./certificates/<folder>/*.md before committing
+node scripts/sync-content.mjs
+git add src/data/generatedContent.json 2>/dev/null || true
