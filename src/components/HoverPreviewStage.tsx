@@ -28,12 +28,7 @@ export const ProjectHoverPreview: React.FC<ProjectPreviewProps> = ({ project }) 
         </span>
       </div>
 
-      {project.previewImage ? (
-        <div className="preview-image-wrap">
-          <img src={project.previewImage} alt={`${project.title} preview`} />
-        </div>
-      ) : (
-        <div className={`preview-mockup mockup-${project.previewVariant}`}>
+      <div className={`preview-mockup mockup-${project.previewVariant}`}>
           {project.previewVariant === 'ai-gallery' && (
             <div className="mock-inner">
               <div className="mock-grid-thumbs">
@@ -106,8 +101,7 @@ export const ProjectHoverPreview: React.FC<ProjectPreviewProps> = ({ project }) 
               </div>
             </div>
           )}
-        </div>
-      )}
+      </div>
 
       <div className="preview-details">
         <div className="preview-title-row">
@@ -161,12 +155,7 @@ export const CertificateHoverPreview: React.FC<CertPreviewProps> = ({ certificat
         </span>
       </div>
 
-      {certificate.previewImage ? (
-        <div className="preview-image-wrap">
-          <img src={certificate.previewImage} alt={`${certificate.title} certificate`} />
-        </div>
-      ) : (
-        <div className="cert-embossed-card">
+      <div className="cert-embossed-card">
           <div className="cert-seal-row">
             <span className="cert-issuer-badge">{certificate.issuer}</span>
             <ShieldCheck size={20} className="accent-gold" />
@@ -179,8 +168,7 @@ export const CertificateHoverPreview: React.FC<CertPreviewProps> = ({ certificat
             <span>{certificate.category}</span>
             <span>{certificate.credentialId || certificate.date}</span>
           </div>
-        </div>
-      )}
+      </div>
 
       <div className="preview-details">
         <p className="preview-desc">{certificate.description}</p>

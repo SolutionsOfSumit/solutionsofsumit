@@ -27,12 +27,9 @@ import {
   type ProjectItem,
 } from './data/portfolioData';
 
-type HeroModelPose = 'hoodie' | 'studio' | 'standing';
-
 export function App() {
   const [cliOpen, setCliOpen] = useState(false);
   const [cliInitialTab, setCliInitialTab] = useState<string | undefined>(undefined);
-  const [heroPose, setHeroPose] = useState<HeroModelPose>('hoodie');
   const [hoveredProject, setHoveredProject] = useState<ProjectItem | null>(PROJECTS[0] ?? null);
   const [hoveredCert, setHoveredCert] = useState<CertificateItem | null>(CERTIFICATES[0] ?? null);
   const [emailCopied, setEmailCopied] = useState(false);
@@ -67,13 +64,6 @@ export function App() {
     setEmailCopied(true);
     window.setTimeout(() => setEmailCopied(false), 1800);
   };
-
-  const heroImageSrc =
-    heroPose === 'hoodie'
-      ? PROFILE.images.heroHoodie
-      : heroPose === 'studio'
-        ? PROFILE.images.studioHeadshot
-        : PROFILE.images.standing;
 
   return (
     <div className="luxury-shell">
@@ -136,26 +126,13 @@ export function App() {
         <section id="hero" className="hero-stage">
           <div className="hero-inner">
             <div className="hero-portrait-layer">
-              <div className={`hero-portrait-frame pose-${heroPose}`}>
+              <div className="hero-portrait-frame">
                 <img
-                  src={heroImageSrc}
+                  src={PROFILE.images.heroHoodie}
                   alt="Sumit Upadhyay portrait"
                   className="hero-portrait-img"
                 />
                 <div className="hero-portrait-vignette" aria-hidden="true" />
-              </div>
-
-              <div className="hero-pose-controls" aria-label="Switch subject model pose">
-                {(['hoodie', 'studio', 'standing'] as HeroModelPose[]).map((mode) => (
-                  <button
-                    key={mode}
-                    type="button"
-                    className={`pose-pill ${heroPose === mode ? 'active' : ''}`}
-                    onClick={() => setHeroPose(mode)}
-                  >
-                    {mode}
-                  </button>
-                ))}
               </div>
             </div>
 
@@ -215,20 +192,6 @@ export function App() {
           </div>
 
           <div className="about-grid">
-            <div className="about-subject-card">
-              <div className="subject-frame">
-                <img
-                  src={PROFILE.images.studioHeadshot}
-                  alt="Sumit Upadhyay studio portrait"
-                  className="subject-studio-img"
-                />
-                <div className="subject-overlay-meta">
-                  <span>{PROFILE.location}</span>
-                  <span>B.Tech CSE · {PROFILE.education.cgpa}</span>
-                </div>
-              </div>
-            </div>
-
             <div className="about-content">
               <p className="about-lead">{PROFILE.summary}</p>
 

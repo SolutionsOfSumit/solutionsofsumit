@@ -231,19 +231,12 @@ code {
   height: 100%;
   object-fit: cover;
   object-position: center top;
-  filter: grayscale(82%) contrast(1.16) brightness(0.86);
+  filter: grayscale(100%) contrast(1.16) brightness(0.86);
   transition: filter 0.45s ease, transform 0.6s ease;
 }
 
-.hero-portrait-frame.pose-studio .hero-portrait-img,
-.hero-portrait-frame.pose-standing .hero-portrait-img {
-  object-fit: contain;
-  background: radial-gradient(circle at center, #252834 0%, #121318 72%);
-  filter: grayscale(70%) contrast(1.1) brightness(0.92);
-}
-
 .hero-portrait-frame:hover .hero-portrait-img {
-  filter: grayscale(18%) contrast(1.08) brightness(0.94);
+  filter: grayscale(100%) contrast(1.08) brightness(0.94);
   transform: scale(1.02);
 }
 
@@ -632,7 +625,7 @@ code {
 /* ABOUT + SKILLS */
 .about-grid {
   display: grid;
-  grid-template-columns: 340px 1fr;
+  grid-template-columns: 1fr;
   gap: 3rem;
   align-items: start;
 }
