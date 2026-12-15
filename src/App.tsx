@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import {
   ArrowUpRight,
   Award,
+  Briefcase,
   Check,
   Copy,
   FileText,
@@ -11,6 +12,8 @@ import {
   Mail,
   Phone,
   Terminal,
+  UserRound,
+  Wrench,
 } from 'lucide-react';
 import { CodeQuoteTyper } from './components/CodeQuoteTyper';
 import { CertificateHoverPreview, ProjectHoverPreview } from './components/HoverPreviewStage';
@@ -26,6 +29,15 @@ import {
   type CertificateItem,
   type ProjectItem,
 } from './data/portfolioData';
+
+const mobileNavItems = [
+  { href: '#about', label: 'About', icon: UserRound },
+  { href: '#services', label: 'Services', icon: Wrench },
+  { href: '#experience', label: 'Experience', icon: Briefcase },
+  { href: '#projects', label: 'Projects', icon: FolderGit2 },
+  { href: '#certificates', label: 'Certificates', icon: Award },
+  { href: '#contact', label: 'Contact', icon: Mail },
+];
 
 export function App() {
   const [cliOpen, setCliOpen] = useState(false);
@@ -73,8 +85,11 @@ export function App() {
       {/* Style 1 Top Editorial Navigation */}
       <header className="top-nav">
         <a href="#hero" className="brand-mark" aria-label="Sumit Upadhyay Home">
-          <img src={PROFILE.images.signature} alt="Sumit signature" className="brand-signature" />
-          <span className="brand-text">SUMIT UPADHYAY</span>
+          <img
+            src={PROFILE.images.signature}
+            alt="Sumit Upadhyay signature logo"
+            className="brand-signature"
+          />
         </a>
 
         <nav className="nav-links" aria-label="Primary sections">
@@ -120,6 +135,25 @@ export function App() {
           </button>
         </div>
       </header>
+
+      <nav className="mobile-bottom-nav" aria-label="Mobile section navigation">
+        {mobileNavItems.map(({ href, label, icon: Icon }) => (
+          <a key={href} href={href} className="mobile-nav-item">
+            <Icon size={17} strokeWidth={1.8} aria-hidden="true" />
+            <span>{label}</span>
+          </a>
+        ))}
+      </nav>
+
+      <button
+        type="button"
+        className="mobile-cli-bubble"
+        onClick={() => openCliForTab()}
+        aria-label="Open CLI mode"
+        title="Open CLI mode"
+      >
+        <Terminal size={21} />
+      </button>
 
       <main>
         {/* STYLE 1 HERO SECTION */}
@@ -470,7 +504,7 @@ export function App() {
             <div className="footer-right">
               <img
                 src={PROFILE.images.signature}
-                alt="Sumit Upadhyay signature"
+                alt="Sumit Upadhyay signature logo"
                 className="footer-signature"
               />
               <div className="footer-socials">

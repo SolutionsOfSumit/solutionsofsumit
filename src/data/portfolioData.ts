@@ -78,7 +78,7 @@ export const PROFILE = {
     studioHeadshot: '/subject/professional.jpeg',
     standing: '/subject/standinup.png',
     casual: '/subject/casualFace.png',
-    signature: '/subject/SignatureWhite.png',
+    signature: '/subject/SignatureLogo.png',
   },
 };
 

@@ -392,8 +392,14 @@ export const CliMode: React.FC<CliModeProps> = ({ onExit, initialTab }) => {
             >
               {expanded ? <Minimize2 size={14} /> : <Maximize2 size={14} />}
             </button>
-            <button type="button" className="cli-win-btn cli-exit-btn" onClick={onExit}>
-              <X size={14} /> Exit to GUI
+            <button
+              type="button"
+              className="cli-win-btn cli-exit-btn"
+              onClick={onExit}
+              aria-label="Exit CLI mode"
+              title="Exit CLI mode"
+            >
+              <X size={17} /> <span>Exit to GUI</span>
             </button>
           </div>
         </div>
