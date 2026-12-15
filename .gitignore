@@ -4,4 +4,3 @@ dist
 *.log
 public/dynamic
 src/data/generatedContent.json
-src/data/asciiPortrait.ts
