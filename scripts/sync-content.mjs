@@ -253,6 +253,13 @@ function syncStaticAssets() {
     fs.mkdirSync(path.dirname(resumeDest), { recursive: true });
     fs.copyFileSync(resumeSrc, resumeDest);
   }
+
+  const resumeViewerSrc = path.join(ROOT_DIR, 'resume', 'resume.pdf');
+  const resumeViewerDest = path.join(ROOT_DIR, 'public', 'resume', 'resume.pdf');
+  if (fs.existsSync(resumeViewerSrc)) {
+    fs.mkdirSync(path.dirname(resumeViewerDest), { recursive: true });
+    fs.copyFileSync(resumeViewerSrc, resumeViewerDest);
+  }
 }
 
 export function syncContent() {

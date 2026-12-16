@@ -5,6 +5,7 @@ import {
   Briefcase,
   Check,
   Copy,
+  Download,
   FileText,
   FolderGit2,
   Github,
@@ -14,6 +15,7 @@ import {
   Terminal,
   UserRound,
   Wrench,
+  X,
 } from 'lucide-react';
 import { CodeQuoteTyper } from './components/CodeQuoteTyper';
 import { CertificateHoverPreview, ProjectHoverPreview } from './components/HoverPreviewStage';
@@ -41,6 +43,7 @@ const mobileNavItems = [
 
 export function App() {
   const [cliOpen, setCliOpen] = useState(false);
+  const [resumeOpen, setResumeOpen] = useState(false);
   const [cliInitialTab, setCliInitialTab] = useState<string | undefined>(undefined);
   const [hoveredProject, setHoveredProject] = useState<ProjectItem | null>(PROJECTS[0] ?? null);
   const [hoveredCert, setHoveredCert] = useState<CertificateItem | null>(CERTIFICATES[0] ?? null);
@@ -48,6 +51,10 @@ export function App() {
 
   useEffect(() => {
     const onGlobalKey = (e: KeyboardEvent) => {
+      if (resumeOpen) {
+        if (e.key === 'Escape') setResumeOpen(false);
+        return;
+      }
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
         setCliInitialTab(undefined);
@@ -64,7 +71,16 @@ export function App() {
     };
     window.addEventListener('keydown', onGlobalKey);
     return () => window.removeEventListener('keydown', onGlobalKey);
-  }, []);
+  }, [resumeOpen]);
+
+  useEffect(() => {
+    if (!resumeOpen) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [resumeOpen]);
 
   const openCliForTab = (tab?: string) => {
     setCliInitialTab(tab);
@@ -120,19 +136,27 @@ export function App() {
           >
             <Linkedin size={16} />
           </a>
-          <a href={`mailto:${PROFILE.email}`} className="nav-icon-link" aria-label="Email">
-            <Mail size={16} />
-          </a>
           <button
             type="button"
             className="cli-launch-btn"
             onClick={() => openCliForTab()}
+            aria-label="Open CLI mode"
             title="Open Interactive CLI Mode (Ctrl+K or `)"
           >
             <Terminal size={14} />
-            <span>CLI MODE</span>
-            <kbd>`</kbd>
           </button>
+          <button
+            type="button"
+            className="resume-launch-btn"
+            onClick={() => setResumeOpen(true)}
+            aria-label="View resume"
+          >
+            <FileText size={15} />
+            <span>Resume</span>
+          </button>
+          <a href={`mailto:${PROFILE.email}`} className="nav-icon-link" aria-label="Email">
+            <Mail size={16} />
+          </a>
         </div>
       </header>
 
@@ -195,14 +219,13 @@ export function App() {
                   >
                     <Terminal size={15} /> Launch CLI Mode
                   </button>
-                  <a
-                    href="/resume.pdf"
-                    target="_blank"
-                    rel="noreferrer"
+                  <button
+                    type="button"
                     className="btn-text-luxury"
+                    onClick={() => setResumeOpen(true)}
                   >
-                    <FileText size={14} /> Resume.pdf
-                  </a>
+                    <FileText size={14} /> View Resume
+                  </button>
                 </div>
               </div>
 
@@ -526,6 +549,43 @@ export function App() {
           </div>
         </footer>
       </main>
+
+      {resumeOpen && (
+        <div
+          className="resume-modal-backdrop"
+          role="presentation"
+          onMouseDown={(event) => {
+            if (event.target === event.currentTarget) setResumeOpen(false);
+          }}
+        >
+          <section className="resume-viewer" role="dialog" aria-modal="true" aria-labelledby="resume-viewer-title">
+            <header className="resume-viewer-header">
+              <h2 id="resume-viewer-title">Resume</h2>
+              <div className="resume-viewer-actions">
+                <a
+                  href="/resume/resume.pdf"
+                  download="Sumit-Upadhyay-Resume.pdf"
+                  className="resume-download-btn"
+                >
+                  <Download size={16} /> <span>Download</span>
+                </a>
+                <button
+                  type="button"
+                  className="resume-close-btn"
+                  onClick={() => setResumeOpen(false)}
+                  aria-label="Close resume viewer"
+                  title="Close resume viewer"
+                >
+                  <X size={20} />
+                </button>
+              </div>
+            </header>
+            <div className="resume-document">
+              <iframe src="/resume/resume.pdf" title="Sumit Upadhyay resume" />
+            </div>
+          </section>
+        </div>
+      )}
 
       {cliOpen && <CliMode onExit={() => setCliOpen(false)} initialTab={cliInitialTab} />}
     </div>

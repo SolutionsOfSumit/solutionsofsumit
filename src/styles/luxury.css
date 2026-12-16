@@ -154,10 +154,12 @@ footer[id] {
 }
 
 .cli-launch-btn {
+  width: 36px;
+  height: 36px;
   display: inline-flex;
   align-items: center;
-  gap: 0.45rem;
-  padding: 0.45rem 0.85rem;
+  justify-content: center;
+  padding: 0;
   border-radius: 999px;
   background: rgba(212, 175, 55, 0.12);
   border: 1px solid rgba(212, 175, 55, 0.35);
@@ -180,6 +182,116 @@ footer[id] {
   border: 1px solid rgba(212, 175, 55, 0.3);
   font-family: var(--font-mono);
   font-size: 0.68rem;
+}
+
+.resume-launch-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.45rem 0.75rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-strong);
+  color: var(--text-primary);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  transition: all 0.2s ease;
+}
+
+.resume-launch-btn:hover,
+.resume-launch-btn:focus-visible {
+  border-color: var(--accent-gold);
+  color: var(--accent-gold);
+  background: rgba(212, 175, 55, 0.08);
+  outline: none;
+}
+
+.resume-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  background: rgba(5, 6, 9, 0.84);
+  backdrop-filter: blur(14px);
+}
+
+.resume-viewer {
+  width: min(1040px, 100%);
+  height: min(900px, 92vh);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+  background: #111318;
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.65);
+}
+
+.resume-viewer-header {
+  min-height: 62px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.7rem 1rem;
+  border-bottom: 1px solid var(--border-hairline);
+  background: #171920;
+}
+
+.resume-viewer-header h2 {
+  margin: 0;
+  font-size: 1rem;
+  letter-spacing: 0.04em;
+}
+
+.resume-viewer-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.resume-download-btn,
+.resume-close-btn {
+  min-height: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.45rem 0.75rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text-primary);
+  font-size: 0.78rem;
+}
+
+.resume-download-btn {
+  border-color: rgba(212, 175, 55, 0.42);
+  color: var(--accent-gold);
+}
+
+.resume-download-btn:hover,
+.resume-close-btn:hover {
+  background: rgba(255, 255, 255, 0.09);
+  border-color: var(--accent-gold);
+}
+
+.resume-document {
+  flex: 1;
+  min-height: 0;
+  background: #26282f;
+}
+
+.resume-document iframe {
+  width: 100%;
+  height: 100%;
+  display: block;
+  border: 0;
+  background: #ffffff;
 }
 
 /* HERO STAGE — STYLE 1 */
@@ -393,6 +505,10 @@ footer[id] {
   font-size: 0.78rem;
   color: var(--text-secondary);
   padding: 0.5rem 0.6rem;
+  border: 0;
+  background: transparent;
+  font-family: inherit;
+  cursor: pointer;
   transition: color 0.2s ease;
 }
 
@@ -1952,6 +2068,24 @@ footer[id] {
   .cli-terminal-pane {
     padding: 0.75rem;
   }
+  .resume-modal-backdrop {
+    padding: 0;
+  }
+  .resume-viewer {
+    width: 100vw;
+    height: 100dvh;
+    max-height: 100dvh;
+    border: 0;
+    border-radius: 0;
+  }
+  .resume-viewer-header {
+    min-height: 58px;
+    padding: 0.6rem 0.75rem;
+  }
+  .resume-download-btn,
+  .resume-close-btn {
+    min-height: 40px;
+  }
   .services-grid,
   .skills-matrix {
     grid-template-columns: 1fr;
@@ -1980,5 +2114,10 @@ footer[id] {
     padding-right: 0.75rem;
     padding-left: 0.75rem;
     font-size: 0.7rem;
+  }
+  .resume-launch-btn {
+    gap: 0.25rem;
+    padding: 0.35rem 0.45rem;
+    font-size: 0.62rem;
   }
 }
