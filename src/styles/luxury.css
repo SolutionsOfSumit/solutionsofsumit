@@ -2121,3 +2121,367 @@ footer[id] {
     font-size: 0.62rem;
   }
 }
+
+/* ==========================================================================
+   SIGNATURE WRITE-ON PRELOADER + BACKGROUND WEBSITE GLITCH FLICKER
+   ========================================================================== */
+
+.brand-signature {
+  transition: opacity 0.22s ease;
+}
+
+.brand-signature.is-intro-hidden {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.intro-preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 140;
+  pointer-events: auto;
+  overflow: hidden;
+}
+
+.intro-preloader.phase-docking {
+  pointer-events: none;
+}
+
+.intro-scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(
+      to bottom,
+      rgba(255, 255, 255, 0.028) 0px,
+      rgba(255, 255, 255, 0.028) 1px,
+      transparent 1px,
+      transparent 4px
+    ),
+    radial-gradient(circle at center, rgba(16, 18, 24, 0.62) 0%, rgba(9, 10, 14, 0.86) 72%);
+  backdrop-filter: blur(2px);
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), backdrop-filter 0.65s ease;
+}
+
+.intro-preloader.phase-docking .intro-scrim {
+  opacity: 0;
+  backdrop-filter: blur(0px);
+}
+
+.intro-glitch-slices {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.intro-preloader.phase-docking .intro-glitch-slices {
+  opacity: 0;
+}
+
+.glitch-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  opacity: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(212, 175, 55, 0.22) 18%,
+    rgba(255, 255, 255, 0.16) 52%,
+    rgba(110, 231, 183, 0.22) 82%,
+    transparent 100%
+  );
+  mix-blend-mode: screen;
+}
+
+.glitch-bar.bar-1 {
+  top: 16%;
+  height: 3px;
+  animation: glitchBarFlash1 1.45s steps(1, end) infinite;
+}
+
+.glitch-bar.bar-2 {
+  top: 39%;
+  height: 10px;
+  animation: glitchBarFlash2 1.2s steps(1, end) infinite;
+}
+
+.glitch-bar.bar-3 {
+  top: 64%;
+  height: 4px;
+  animation: glitchBarFlash3 1.7s steps(1, end) infinite;
+}
+
+.glitch-bar.bar-4 {
+  top: 82%;
+  height: 7px;
+  animation: glitchBarFlash2 0.95s steps(1, end) infinite reverse;
+}
+
+.intro-signature-stage {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate3d(-50%, -50%, 0) scale(1);
+  transform-origin: center center;
+  z-index: 4;
+  will-change: transform;
+  transition: transform 0.78s cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+.intro-signature-mask {
+  width: 100%;
+  height: 100%;
+  mask-image: linear-gradient(
+    90deg,
+    #000 0%,
+    #000 calc(var(--write-p, 0%) - 10%),
+    transparent var(--write-p, 0%)
+  );
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    #000 0%,
+    #000 calc(var(--write-p, 0%) - 10%),
+    transparent var(--write-p, 0%)
+  );
+}
+
+.intro-signature-mask.is-complete {
+  mask-image: none;
+  -webkit-mask-image: none;
+}
+
+.intro-signature-img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center;
+  opacity: 0.96;
+  filter: drop-shadow(0 0 18px rgba(212, 175, 55, 0.34)) drop-shadow(0 0 6px rgba(255, 255, 255, 0.28));
+  transition: filter 0.65s ease;
+}
+
+.intro-preloader.phase-docking .intro-signature-img {
+  filter: drop-shadow(0 0 0 rgba(212, 175, 55, 0));
+}
+
+.intro-pen-nib {
+  position: absolute;
+  top: 50%;
+  width: 26px;
+  height: 72%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(
+    ellipse at center,
+    rgba(255, 255, 255, 0.95) 0%,
+    rgba(212, 175, 55, 0.65) 36%,
+    transparent 74%
+  );
+  filter: blur(3px);
+  pointer-events: none;
+}
+
+.intro-telemetry {
+  position: fixed;
+  left: 50%;
+  top: calc(50% + 78px);
+  transform: translateX(-50%);
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  color: var(--accent-gold);
+  white-space: nowrap;
+  opacity: 0.9;
+  transition: opacity 0.25s ease;
+}
+
+.intro-telemetry.is-fading {
+  opacity: 0;
+}
+
+.intro-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent-gold);
+  box-shadow: 0 0 10px var(--accent-gold);
+  animation: introDotPulse 0.7s infinite alternate;
+}
+
+.intro-skip-btn {
+  position: fixed;
+  right: 1.5rem;
+  bottom: 1.5rem;
+  z-index: 5;
+  padding: 0.42rem 0.75rem;
+  border-radius: 999px;
+  background: rgba(18, 19, 24, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  transition: color 0.2s ease, border-color 0.2s ease, opacity 0.25s ease;
+}
+
+.intro-skip-btn:hover,
+.intro-skip-btn:focus-visible {
+  color: var(--accent-gold);
+  border-color: var(--accent-gold);
+  outline: none;
+}
+
+.intro-preloader.phase-docking .intro-skip-btn {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Background whole-website glitch flicker animations */
+.intro-main-glitch {
+  animation: introMainGlitch 0.85s steps(1, end) infinite;
+  will-change: transform, filter, opacity;
+}
+
+.intro-main-glitch.phase-surge {
+  animation: introMainSurge 0.26s steps(1, end) 1;
+}
+
+.intro-nav-glitch {
+  animation: introNavGlitch 0.85s steps(1, end) infinite;
+}
+
+.intro-glow-glitch {
+  animation: introGlowFlicker 0.6s steps(1, end) infinite;
+}
+
+@keyframes introMainGlitch {
+  0%, 18%, 35%, 58%, 79%, 100% {
+    opacity: 0.92;
+    transform: translate3d(0, 0, 0);
+    filter: none;
+  }
+  7% {
+    opacity: 0.42;
+    transform: translate3d(-4px, 1px, 0) skewX(-0.6deg);
+    filter: contrast(1.45) hue-rotate(-8deg);
+  }
+  12% {
+    opacity: 0.85;
+    transform: translate3d(5px, -1px, 0);
+    filter: brightness(1.35) saturate(1.4);
+  }
+  27% {
+    opacity: 0.24;
+    transform: translate3d(0, 2px, 0);
+    filter: contrast(1.6) brightness(0.75);
+  }
+  44% {
+    opacity: 0.75;
+    transform: translate3d(-6px, 0, 0) skewX(0.8deg);
+    filter: drop-shadow(3px 0 0 rgba(212, 175, 55, 0.45)) drop-shadow(-3px 0 0 rgba(110, 231, 183, 0.45));
+  }
+  49% {
+    opacity: 0.96;
+    transform: translate3d(2px, -1px, 0);
+    filter: brightness(1.25);
+  }
+  67% {
+    opacity: 0.3;
+    transform: translate3d(4px, 1px, 0);
+    filter: contrast(1.5);
+  }
+  86% {
+    opacity: 0.6;
+    transform: translate3d(-3px, 0, 0);
+    filter: drop-shadow(-2px 0 0 rgba(212, 175, 55, 0.5));
+  }
+}
+
+@keyframes introMainSurge {
+  0% {
+    opacity: 0.2;
+    transform: translate3d(-8px, 0, 0) skewX(-1.4deg);
+    filter: brightness(1.65) contrast(1.55);
+  }
+  35% {
+    opacity: 0.95;
+    transform: translate3d(6px, -2px, 0);
+    filter: drop-shadow(4px 0 0 rgba(212, 175, 55, 0.65)) drop-shadow(-4px 0 0 rgba(110, 231, 183, 0.65));
+  }
+  70% {
+    opacity: 0.35;
+    transform: translate3d(-3px, 1px, 0);
+    filter: brightness(1.35);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    filter: none;
+  }
+}
+
+@keyframes introNavGlitch {
+  0%, 20%, 55%, 85%, 100% {
+    opacity: 0.88;
+    filter: none;
+  }
+  10% {
+    opacity: 0.25;
+    filter: brightness(1.5);
+  }
+  45% {
+    opacity: 0.5;
+    filter: contrast(1.4);
+  }
+  70% {
+    opacity: 0.2;
+  }
+}
+
+@keyframes introGlowFlicker {
+  0%, 40%, 80%, 100% { opacity: 1; }
+  20%, 60% { opacity: 0.35; }
+}
+
+@keyframes glitchBarFlash1 {
+  0%, 68%, 100% { opacity: 0; transform: translateX(0); }
+  12% { opacity: 0.75; transform: translateX(-18px); }
+  16% { opacity: 0; }
+  46% { opacity: 0.55; transform: translateX(24px); }
+  50% { opacity: 0; }
+}
+
+@keyframes glitchBarFlash2 {
+  0%, 72%, 100% { opacity: 0; transform: translateX(0); }
+  22% { opacity: 0.55; transform: translateX(30px); }
+  26% { opacity: 0; }
+  60% { opacity: 0.7; transform: translateX(-22px); }
+  64% { opacity: 0; }
+}
+
+@keyframes glitchBarFlash3 {
+  0%, 80%, 100% { opacity: 0; transform: translateX(0); }
+  31% { opacity: 0.65; transform: translateX(-28px); }
+  36% { opacity: 0; }
+  74% { opacity: 0.5; transform: translateX(16px); }
+  77% { opacity: 0; }
+}
+
+@keyframes introDotPulse {
+  from { opacity: 0.45; transform: scale(0.85); }
+  to { opacity: 1; transform: scale(1.15); }
+}
+
+@media (max-width: 720px) {
+  .intro-telemetry {
+    top: calc(50% + 56px);
+    font-size: 0.62rem;
+    letter-spacing: 0.1em;
+  }
+}

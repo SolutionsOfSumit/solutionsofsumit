@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import {
   ArrowUpRight,
   Award,
@@ -20,6 +20,7 @@ import {
 import { CodeQuoteTyper } from './components/CodeQuoteTyper';
 import { CertificateHoverPreview, ProjectHoverPreview } from './components/HoverPreviewStage';
 import { CliMode } from './components/CliMode';
+import { SignaturePreloader } from './components/SignaturePreloader';
 import {
   CERTIFICATES,
   EXPERIENCE,
@@ -44,10 +45,21 @@ const mobileNavItems = [
 export function App() {
   const [cliOpen, setCliOpen] = useState(false);
   const [resumeOpen, setResumeOpen] = useState(false);
+  const [introActive, setIntroActive] = useState(true);
+  const [introPhase, setIntroPhase] = useState<'waiting' | 'writing' | 'surge' | 'docking' | 'done'>('waiting');
   const [cliInitialTab, setCliInitialTab] = useState<string | undefined>(undefined);
   const [hoveredProject, setHoveredProject] = useState<ProjectItem | null>(PROJECTS[0] ?? null);
   const [hoveredCert, setHoveredCert] = useState<CertificateItem | null>(CERTIFICATES[0] ?? null);
   const [emailCopied, setEmailCopied] = useState(false);
+  const navSignatureRef = useRef<HTMLImageElement>(null);
+
+  const handleIntroPhaseChange = useCallback(
+    (active: boolean, phase: 'waiting' | 'writing' | 'surge' | 'docking' | 'done') => {
+      setIntroActive(active);
+      setIntroPhase(phase);
+    },
+    []
+  );
 
   useEffect(() => {
     const onGlobalKey = (e: KeyboardEvent) => {
@@ -74,13 +86,13 @@ export function App() {
   }, [resumeOpen]);
 
   useEffect(() => {
-    if (!resumeOpen) return;
+    if (!resumeOpen && !introActive) return;
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     return () => {
       document.body.style.overflow = previousOverflow;
     };
-  }, [resumeOpen]);
+  }, [resumeOpen, introActive]);
 
   const openCliForTab = (tab?: string) => {
     setCliInitialTab(tab);
@@ -93,20 +105,33 @@ export function App() {
     window.setTimeout(() => setEmailCopied(false), 1800);
   };
 
-  return (
-    <div className="luxury-shell">
-      {/* Subtle grain + ambient studio glow */}
-      <div className="ambient-glow" aria-hidden="true" />
+  const isBgGlitching = introActive && introPhase !== 'docking';
 
-      {/* Style 1 Top Editorial Navigation */}
-      <header className="top-nav">
-        <a href="#hero" className="brand-mark" aria-label="Sumit Upadhyay Home">
-          <img
-            src={PROFILE.images.signature}
-            alt="Sumit Upadhyay signature logo"
-            className="brand-signature"
-          />
-        </a>
+  return (
+    <>
+      <SignaturePreloader
+        signatureSrc={PROFILE.images.signature}
+        targetRef={navSignatureRef}
+        onPhaseChange={handleIntroPhaseChange}
+      />
+
+      <div className={`luxury-shell ${introActive ? 'is-intro-active' : ''}`}>
+        {/* Subtle grain + ambient studio glow */}
+        <div
+          className={`ambient-glow ${isBgGlitching ? 'intro-glow-glitch' : ''}`}
+          aria-hidden="true"
+        />
+
+        {/* Style 1 Top Editorial Navigation */}
+        <header className={`top-nav ${isBgGlitching ? 'intro-nav-glitch' : ''}`}>
+          <a href="#hero" className="brand-mark" aria-label="Sumit Upadhyay Home">
+            <img
+              ref={navSignatureRef}
+              src={PROFILE.images.signature}
+              alt="Sumit Upadhyay signature logo"
+              className={`brand-signature ${introActive ? 'is-intro-hidden' : ''}`}
+            />
+          </a>
 
         <nav className="nav-links" aria-label="Primary sections">
           <a href="#about">About</a>
@@ -179,7 +204,7 @@ export function App() {
         <Terminal size={21} />
       </button>
 
-      <main>
+      <main className={isBgGlitching ? `intro-main-glitch phase-${introPhase}` : ''}>
         {/* STYLE 1 HERO SECTION */}
         <section id="hero" className="hero-stage">
           <div className="hero-inner">
@@ -588,7 +613,8 @@ export function App() {
       )}
 
       {cliOpen && <CliMode onExit={() => setCliOpen(false)} initialTab={cliInitialTab} />}
-    </div>
+      </div>
+    </>
   );
 }
 

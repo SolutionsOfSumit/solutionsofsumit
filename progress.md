@@ -37,7 +37,8 @@
 | `src/components/CodeQuoteTyper.tsx` | Interactive live typing widget rendering Coding, Development, Cybersecurity, and Technology quotes formatted as code snippets (TypeScript, Python, Bash, Rust) with pause/next/copy controls. |
 | `src/components/HoverPreviewStage.tsx` | `ProjectHoverPreview` & `CertificateHoverPreview` components displaying folder screenshots/images (if added to `./projects/<name>` or `./certificates/<name>`) or bespoke visual mockups & embossed credential cards on hover/focus. |
 | `src/components/CliMode.tsx` | Interactive full/windowed CLI overlay with ASCII portrait pose switcher (`studio`, `hoodie`, `standing`), clickable tab command hint chips (`projects`, `experience`, `certificates`, `services`, `skills`, `quotes`, `git-check`, `about`, `gui`), Tab autocomplete, and Up/Down command history. |
-| `src/App.tsx` | Main Style 1 layout tying together Top Nav, Hero Stage (with pose switcher + `Hello.` + `CodeQuoteTyper`), About & Skills, Services (`01–04`), Experience Timeline, Projects Hover Stage, Certificates Hover Stage, Contact Footer, and CLI Mode (`Ctrl+K` or `` ` ``). |
+| `src/components/SignaturePreloader.tsx` | Pre-load intro sequence where `SignatureLogo.png` writes in from left to right while the live website glitches/flickers in the background, then flies and docks into the top-nav logo slot. |
+| `src/App.tsx` | Main Style 1 layout tying together Signature Preloader, Top Nav, Hero Stage (with pose switcher + `Hello.` + `CodeQuoteTyper`), About & Skills, Services (`01–04`), Experience Timeline, Projects Hover Stage, Certificates Hover Stage, Contact Footer, and CLI Mode (`Ctrl+K` or `` ` ``). |
 | `src/styles/luxury.css` | Custom dark obsidian/charcoal editorial stylesheet (`#121318` base, `#d4af37` warm gold micro-accents, responsive breakpoints). |
 
 ---
@@ -49,6 +50,7 @@
 - [x] **CLI Mode with ASCII Subject & Tab Hints**: Toggle via navbar `CLI MODE` button, `Ctrl+K`, or `` ` `` key. Shows Sumit in ASCII art alongside clickable command hints for every section (`projects`, `preview <name>`, `experience`, `certificates`, `cert <name>`, `services`, `skills`, `quotes`, `git-check`, `pose <type>`, `about`, `contact`, `clear`, `gui`).
 - [x] **Git Folder Check & Auto-Add System**: `scripts/sync-content.mjs` checks `./projects/<folder>/*.md` and `./certificates/<folder>/*.md` using Git status/tracked files. Empty folders are left untouched (preserving base items); folders containing `.md` + optional images are automatically parsed, copied to `public/dynamic/`, and added to the website.
 - [x] **Hover Previews for Projects & Certificates**: Hovering/focusing any project or certificate updates the sticky preview panel with bespoke mockups/embossed credentials or real folder images.
+- [x] **Signature Write-On Preloader & Glitch Intro**: On initial load, `SignatureLogo.png` reveals with a left-to-right calligraphic writing animation and pen-nib glow while the background website flickers with CRT/chromatic glitch bursts, then smoothly translates and scales into its top-left navbar position (`Skip [ESC]` and `prefers-reduced-motion` supported).
 
 ---
 
